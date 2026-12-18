@@ -19,8 +19,8 @@ _IMAGE_EXTENSIONS = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "web
 def missing_tools_note(result: Any) -> str:
     """One line naming required tools the run skipped, or "" if none.
 
-    Practice sets quality to 0 and accepted to false when a required tool
-    was not called, and lists them in ``score.missing_required_tools``.
+    Practice does not accept a submission that skipped a required tool, and
+    lists the skipped tools in ``score.missing_required_tools``.
     """
     try:
         score = result.get("score") if isinstance(result, dict) else getattr(result, "score", None)
