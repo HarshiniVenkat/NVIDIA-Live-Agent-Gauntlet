@@ -175,16 +175,18 @@ uses; the examples refuse to start on Practice with the kit's default id.
 
 ### Daily usage limits
 
-Practice is shared, so model spend is capped per day:
+Practice is shared, so model spend is capped:
 
 | Limit | Amount | Applies to |
 |---|---|---|
 | Per AGENT_ID | $4.00 / day | All model calls made under one AGENT_ID |
+| Per AGENT_ID, total | $20.00 for the event | All model calls made under one AGENT_ID, across all days |
 | Per network | $15.00 / day | All AGENT_IDs from the same IP address |
 
 Spend is counted in real model cost, not requests, so smaller models, shorter
-outputs and fewer image calls stretch it further. Both limits reset at
-**00:00 UTC**. Over the limit, model calls return HTTP 429 with the reset time.
+outputs and fewer image calls stretch it further. The daily limits reset at
+**00:00 UTC**; the total does not. Over a limit, model calls return HTTP 429
+with a message naming the limit reached.
 
 Check your remaining allowance at any time (from the repository root, after
 loading `.env` as shown above):
@@ -249,6 +251,8 @@ views. Competitor REST, MCP, proxy, and telemetry contracts remain the same.
 - **Timeout before submit:** reduce output limits and keep a deterministic fallback answer.
 - **HTTP 429 "Practice daily limit reached":** you used today's allowance (see
   [Daily usage limits](#daily-usage-limits)); it resets at 00:00 UTC.
+- **HTTP 429 "Practice total limit reached":** your AGENT_ID used its total
+  allowance for the event. It does not reset; contact the organizers.
 - **Unexpected score:** validate the required answer format and inspect the submit response.
 - **`Accepted: False` with a score:** the judge marked the answer wrong, or a
   required tool was not called (the response lists `missing_required_tools`). The submission still counted; check `Status: submitted`.

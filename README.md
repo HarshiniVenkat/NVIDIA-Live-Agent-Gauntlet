@@ -75,8 +75,8 @@ an example directory.
 Practice against the always-on
 [Agent Gauntlet Practice](docs/practice-arena.md) environment before event day.
 Agent code is identical between Practice and the live platform; only
-`ARENA_SERVER` and `ARENA_API_KEY` change. Practice has a daily usage allowance
-per team ($4 per `AGENT_ID`, reset at 00:00 UTC); see
+`ARENA_SERVER` and `ARENA_API_KEY` change. Practice has a usage allowance per
+team ($4 per `AGENT_ID` per day, reset at 00:00 UTC, and $20 in total); see
 [Daily usage limits](docs/practice-arena.md#daily-usage-limits).
 
 ## Choose Your Starting Point
